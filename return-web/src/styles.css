@@ -1,0 +1,982 @@
+/* =========================
+   TEMA (LIGHT & DARK)
+========================= */
+
+/* Default = light */
+:root {
+  --bg-body: #e5ecf7;
+  --bg-card: #ffffff;
+  --bg-sidebar-top: #4f46e5;
+  --bg-sidebar-bottom: #312e81;
+
+  --text-main: #111827;
+  --text-muted: #6b7280;
+
+  --primary: #4f46e5;
+  --primary-soft: rgba(79, 70, 229, 0.12);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+
+  --border-soft: rgba(226, 232, 240, 0.9);
+}
+
+/* Override ketika HTML punya data-theme="dark" */
+[data-theme="dark"] {
+  --bg-body: #0f172a;        /* slate-900 */
+  --bg-card: #1e293b;        /* slate-800 */
+
+  --bg-sidebar-top: #1e293b;
+  --bg-sidebar-bottom: #020617;
+
+  --text-main: #f1f5f9;      /* slate-100 */
+  --text-muted: #94a3b8;     /* slate-400 */
+
+  --primary: #818cf8;        /* indigo-300 */
+
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+  --border-soft: rgba(51, 65, 85, 0.9); /* slate-700 */
+}
+
+/* =========================================
+   RESET & BASE
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  /* PENTING: pakai variable, bukan warna fix */
+  background: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.45;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   LAYOUT UTAMA
+========================================= */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.main--full {
+  width: 100%;
+}
+
+/* Page wrapper agar konten tidak terlalu lebar */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  background: radial-gradient(circle at top, var(--bg-sidebar-top), var(--bg-sidebar-bottom));
+  color: #e5e7eb;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-shadow: 8px 0 40px rgba(15, 23, 42, 0.35);
+  border-right: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.sidebar__logo {
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 30%, #f9fafb 0, #e5e7eb 35%, #c7d2fe 100%);
+  color: #4f46e5;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar__link {
+  padding: 11px 13px;
+  border-radius: 999px;
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.sidebar__link::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+  transition: 0.2s ease;
+}
+
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(2px);
+}
+
+.sidebar__link--active {
+  background: #facc15;
+  color: #111827;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+}
+
+.sidebar__link--active::before {
+  background: #f97316;
+}
+
+.sidebar__logout {
+  margin-top: auto;
+  border: none;
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 999px;
+  color: #f3f4f6;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sidebar__logout:hover {
+  background: rgba(15, 23, 42, 0.7);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page__title {
+  margin: 0 0 6px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page__subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.alert {
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.alert--error {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #b91c1c;
+}
+
+.alert--success {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #166534;
+}
+
+/* =========================================
+   CARD + GRID
+========================================= */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-soft);
+  position: relative;
+  box-shadow: var(--shadow-card);
+  transition: 0.25s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.12), transparent 55%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.card--shadow {
+  box-shadow: var(--shadow-card);
+}
+
+.card__label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.card__value {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.card__desc {
+  margin: 6px 0 12px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.card__btn {
+  margin-top: 10px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #e5e7eb;
+  color: #111827;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: #d4d4d8;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(148, 163, 184, 0.45);
+}
+
+.btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 12px 22px rgba(79, 70, 229, 0.45);
+}
+
+.btn--primary:hover {
+  background: #4338ca;
+  box-shadow: 0 16px 28px rgba(79, 70, 229, 0.55);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: #cbd5e1;
+}
+
+.btn--ghost:hover {
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.btn--danger {
+  background: #ef4444;
+  border-color: #dc2626;
+  color: white;
+  box-shadow: 0 12px 22px rgba(239, 68, 68, 0.3);
+}
+
+.btn--danger:hover {
+  background: #dc2626;
+}
+
+/* Tombol kamera khusus di scan page */
+.btn--camera {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.45);
+}
+
+.btn--camera:hover {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form__label {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form__input {
+  border-radius: 12px;
+  border: 1px solid #d4d4d8;
+  padding: 9px 13px;
+  font-size: 14px;
+  outline: none;
+  background: rgba(248, 250, 252, 0.95);
+  transition: 0.15s ease;
+}
+
+.form__input::placeholder {
+  color: #9ca3af;
+}
+
+.form__input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.4), 0 0 0 8px rgba(79, 70, 229, 0.12);
+  background: #ffffff;
+}
+
+.form__input--large {
+  font-size: 17px;
+  padding: 11px 15px;
+}
+
+/* =========================================
+   FILTER BAR / GRID FILTER
+========================================= */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+  align-items: flex-end;
+}
+
+.filter-bar__group {
+  min-width: 220px;
+  flex: 1;
+}
+
+.filter-bar__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Grid utama filter di halaman ResiList */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 24px;
+  align-items: flex-end;
+}
+
+.filter-grid__item--wide {
+  grid-column: span 3;
+}
+
+.filter-grid__item--actions {
+  grid-column: span 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.filter-actions,
+.filter-actions--right {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-actions .btn,
+.filter-actions--right .btn {
+  white-space: nowrap;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  background: var(--bg-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th {
+  background: linear-gradient(135deg, #eef2ff, #e5e7eb);
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table tbody tr:hover {
+  background: rgba(239, 246, 255, 0.85);
+}
+
+/* =========================================
+   SCAN PAGE — DESIGN PREMIUM
+========================================= */
+
+.scan-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.6fr);
+  gap: 30px;
+  padding: 26px 28px;
+  background: var(--bg-card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.14), transparent 55%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Panel kiri */
+.scan-card__left {
+  position: relative;
+  background: linear-gradient(155deg, #4f46e5, #6366f1);
+  border-radius: 20px;
+  padding: 20px 22px;
+  color: #eef2ff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 45px rgba(79, 70, 229, 0.6);
+  overflow: hidden;
+}
+
+.scan-card__left::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(250, 250, 255, 0.28), transparent 70%);
+  top: -60px;
+  right: -60px;
+  opacity: 0.95;
+}
+
+.scan-chip {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scan-heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.scan-hint {
+  font-size: 13px;
+  opacity: 0.96;
+}
+
+.scan-pill {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.scan-list {
+  margin-top: 6px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.scan-kbd-hint {
+  margin-top: auto;
+  font-size: 11px;
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scan-kbd {
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 2px 8px;
+  background: rgba(15, 23, 42, 0.28);
+  font-size: 10px;
+}
+
+/* Panel kanan */
+.scan-card__right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Baris nomor resi + tombol kamera */
+.scan-resi-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.scan-resi-input {
+  border-radius: 16px;
+  background: #f9fafb;
+  border: 1px solid #dbe1ea;
+  padding: 12px 16px;
+  font-size: 17px;
+  transition: 0.2s;
+}
+
+.scan-resi-input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.4), 0 0 0 8px rgba(79, 70, 229, 0.14);
+}
+
+/* Grid bawah nomor resi */
+.scan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.scan-grid__details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tombol simpan */
+.scan-actions {
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.scan-actions__submit {
+  min-width: 220px;
+  padding: 11px 20px;
+  font-weight: 600;
+}
+
+/* =========================================
+   MODAL KAMERA (SCAN)
+========================================= */
+
+.scan-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.scan-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.scan-modal__content {
+  position: relative;
+  background: var(--bg-card);
+  padding: 18px 20px 20px;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.45);
+  max-width: 480px;
+  width: 100%;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+}
+
+.scan-modal__camera {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+/* =========================================
+   COURIER BADGE & META
+========================================= */
+
+.courier-meta {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.courier-meta__hint {
+  color: #6b7280;
+}
+
+.courier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.courier-badge__logo {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+}
+
+/* warna per kurir */
+.courier-badge--jne {
+  background: #005baa; /* biru JNE */
+}
+
+.courier-badge--jnt {
+  background: #e02424; /* merah J&T */
+}
+
+.courier-badge--ninja {
+  background: #111827; /* hitam Ninja */
+}
+
+.courier-badge--lazada {
+  background: #ff6a00; /* oranye Lazada */
+}
+
+.courier-badge--default {
+  background: #4b5563; /* abu-abu untuk kurir lain */
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 18px 16px;
+  }
+
+  .sidebar__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .page {
+    padding-bottom: 28px;
+  }
+
+  .scan-card {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    gap: 22px;
+  }
+
+  .scan-card__left {
+    order: 2;
+  }
+
+  .scan-resi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .scan-actions {
+    justify-content: stretch;
+  }
+
+  .scan-actions__submit {
+    width: 100%;
+  }
+
+  .scan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-grid__item--wide {
+    grid-column: span 1;
+  }
+
+  .filter-grid__item--actions {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .filter-actions,
+  .filter-actions--right {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+/* =========================================
+   DARK MODE — GLOBAL TEXT FIX
+========================================= */
+
+html[data-theme="dark"] {
+  --text-main: #ffffff !important;
+  --text-muted: #cbd5e1 !important;
+  --bg-body: #0f172a !important;
+  --bg-card: #1e293b !important;
+}
+
+html[data-theme="dark"] body {
+  background: #0f172a !important;
+  color: var(--text-main) !important;
+}
+
+/* Input teks */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #334155 !important;
+}
+
+/* Placeholder putih */
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Card */
+html[data-theme="dark"] .card {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+/* Label form */
+html[data-theme="dark"] .form__label {
+  color: #e2e8f0 !important;
+}
+
+/* Sidebar */
+html[data-theme="dark"] .sidebar {
+  background: linear-gradient(to bottom, #1e293b, #0f172a) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .sidebar__link {
+  color: #e2e8f0 !important;
+}
+
+/* Sidebar active */
+html[data-theme="dark"] .sidebar__link--active {
+  background: #facc15 !important;
+  color: #111827 !important;
+}
+
+/* Title & subtitle */
+html[data-theme="dark"] .page__title {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .page__subtitle {
+  color: #cbd5e1 !important;
+}
+
+/* Table */
+html[data-theme="dark"] table,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  color: #e2e8f0 !important;
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Tombol RESET baru (outline style) */
+.btn--reset {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+.btn--reset:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.4);
+}
+
+/* Mode gelap — outline tetap terlihat */
+[data-theme="dark"] .btn--reset {
+  border-color: #a5b4fc;
+  color: #a5b4fc;
+}
+
+[data-theme="dark"] .btn--reset:hover {
+  background: #a5b4fc;
+  color: #0f172a;
+}
+
+/* =========================================
+   FIX IKON KALENDER UNTUK MODE GELAP
+========================================= */
+
+/* Default (mode terang) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(40%);
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+/* Mode Gelap → jadikan ikon berwarna putih */
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(100%);
+  opacity: 0.9;
+}
+
+/* =========================================
+   PERBAIKAN SELECT OPTION — MODE GELAP
+   Supaya tulisan Terang / Gelap terlihat (hitam)
+========================================= */
+
+[data-theme="dark"] select,
+[data-theme="dark"] .form__input {
+  color: #ffffff; /* tulisan utama input tetap putih */
+}
+
+/* Override untuk daftar dropdown option */
+[data-theme="dark"] select option {
+  color: #000 !important;       /* teks HITAM */
+  background: #e2e8f0 !important; /* background terang */
+}
+
+/* Saat select dibuka, background tetap terang */
+[data-theme="dark"] select {
+  background-color: #1e293b;
+}
